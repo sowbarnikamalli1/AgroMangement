@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #2e7d32;
+}
+.navbar a {
+  color: white !important;
+  margin-right: 1rem;
+}
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(90deg, #43a047, #2e7d32);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  border-radius: 0 0 30px 30px;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.2rem;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Form Containers */
+.form-container {
+  max-width: 420px;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+.form-container h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #2e7d32;
+}
+.btn-green {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+}
+.btn-green:hover {
+  background-color: #43a047;
+}
+
+/* Feedback form */
+textarea {
+  resize: none;
+}
+
+/* Booking Table */
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table th {
+  background-color: #2e7d32;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: #2e7d32;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+/* === AUTH PAGES (Login & Register) === */
+.auth-bg {
+  background: linear-gradient(135deg, #e9f9ef 0%, #c2e59c 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-container {
+  width: 100%;
+  padding: 1rem;
+}
+
+.auth-card {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+}
+
+.auth-card h2 {
+  font-weight: 600;
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Green Button Override */
+.btn-green {
+  background-color: #2e7d32;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+  background-color: #43a047;
+  transform: scale(1.03);
+}
+
+/* Input Focus */
+.form-control:focus,
+.form-select:focus {
+  border-color: #43a047;
+  box-shadow: 0 0 6px rgba(67, 160, 71, 0.5);
+}
+
+label {
+  font-weight: 500;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
