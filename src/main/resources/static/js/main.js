@@ -1,10 +1,10 @@
 // 🌾 Agro Equipment Rental Frontend JS
 const BASE_URL = "http://localhost:8080/api";
 
-/* ✅ Universal Toast Message */
+
 function showMessage(msg, type = "success") {
   const alert = document.createElement("div");
-  alert.className = `alert alert-${type} position-fixed top-0 end-0 m-3`;
+  alert.className = `alert alert-${type} position-fixed top-0 end-0 m-3 shadow`;
   alert.textContent = msg;
   document.body.appendChild(alert);
   setTimeout(() => alert.remove(), 3000);
@@ -14,24 +14,30 @@ function showMessage(msg, type = "success") {
 if (document.getElementById("registerForm")) {
   document.getElementById("registerForm").addEventListener("submit", async e => {
     e.preventDefault();
+
     const data = {
-      name: document.getElementById("name").value,
-      email: document.getElementById("email").value,
-      password: document.getElementById("password").value,
-      role: document.getElementById("role").value  // FARMER / OWNER
+      name: document.getElementById("regName").value,
+      email: document.getElementById("regEmail").value,
+      password: document.getElementById("regPassword").value,
+      role: document.getElementById("regRole").value // FARMER / OWNER
     };
 
-    const res = await fetch(`${BASE_URL}/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    });
+    try {
+      const res = await fetch(`${BASE_URL}/users/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
 
-    if (res.ok) {
-      showMessage("Registration successful! Please login.");
-      setTimeout(() => window.location.href = "login.html", 1500);
-    } else {
-      showMessage("Registration failed! Try again.", "danger");
+      if (res.ok) {
+        showMessage(" Registration successful! Redirecting...", "success");
+        setTimeout(() => (window.location.href = "booking.html"), 1500);
+      } else {
+        showMessage(" Registration failed. Try again.", "danger");
+      }
+    } catch (err) {
+      console.error(err);
+      showMessage(" Server error. Try again later.", "danger");
     }
   });
 }
@@ -40,34 +46,41 @@ if (document.getElementById("registerForm")) {
 if (document.getElementById("loginForm")) {
   document.getElementById("loginForm").addEventListener("submit", async e => {
     e.preventDefault();
+
     const data = {
-      email: document.getElementById("email").value,
-      password: document.getElementById("password").value
+      email: document.getElementById("loginEmail").value,
+      password: document.getElementById("loginPassword").value
     };
 
-    const res = await fetch(`${BASE_URL}/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    });
+    try {
+      const res = await fetch(`${BASE_URL}/users/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
 
-    const result = await res.json();
+      const result = await res.json();
 
-    if (res.ok) {
-      localStorage.setItem("user", JSON.stringify(result));
+      if (res.ok) {
+        localStorage.setItem("user", JSON.stringify(result));
+        showMessage(" Login successful!", "success");
 
-      // 🔄 Redirect based on role
-      if (result.role === "OWNER") {
-        window.location.href = "dashboard-owner.html";
-      } else if (result.role === "FARMER") {
-        window.location.href = "dashboard-farmer.html";
+        // Redirect based on role
+        setTimeout(() => {
+          if (result.role === "OWNER") {
+            window.location.href = "dashboard-owner.html";
+          } else if (result.role === "FARMER") {
+            window.location.href = "dashboard-farmer.html";
+          } else {
+            window.location.href = "equipment.html";
+          }
+        }, 1200);
       } else {
-        window.location.href = "equipment.html";
+        showMessage(" Invalid credentials!", "danger");
       }
-
-      showMessage("Login successful!");
-    } else {
-      showMessage("Invalid credentials!", "danger");
+    } catch (err) {
+      console.error(err);
+      showMessage(" Server error. Please try again later.", "danger");
     }
   });
 }
@@ -75,8 +88,8 @@ if (document.getElementById("loginForm")) {
 /* === 🚪 Logout === */
 function logout() {
   localStorage.removeItem("user");
-  showMessage("Logged out successfully!");
-  setTimeout(() => window.location.href = "login.html", 1000);
+  showMessage(" Logged out successfully!", "success");
+  setTimeout(() => (window.location.href = "login.html"), 1000);
 }
 
 /* === 🧭 Auto Redirect If Logged In === */
@@ -84,16 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const current = window.location.pathname.split("/").pop();
 
-  // Redirect logged-in users away from login/register
-  if (user && (current === "login.html" || current === "register.html" || current === "index.html")) {
-    if (user.role === "OWNER") {
-      window.location.href = "dashboard-owner.html";
-    } else {
-      window.location.href = "dashboard-farmer.html";
-    }
+  if (user && ["login.html", "register.html", "index.html"].includes(current)) {
+    if (user.role === "OWNER") window.location.href = "dashboard-owner.html";
+    else window.location.href = "dashboard-farmer.html";
   }
 
-  // Redirect logged-out users trying to access dashboards
   if (!user && (current.includes("dashboard") || current.includes("booking"))) {
     window.location.href = "login.html";
   }
@@ -109,29 +117,32 @@ if (document.getElementById("equipmentList")) {
         container.innerHTML = "<p>No equipment available right now.</p>";
         return;
       }
-      container.innerHTML = data.map(eq => `
-        <div class="col-md-4">
-          <div class="card mb-4 shadow-lg rounded-4 border-0">
-            <div class="card-body text-center">
-              <h5 class="fw-bold text-success">${eq.name}</h5>
-              <p>${eq.description}</p>
-              <p><strong>₹${eq.rentalRate}</strong> / day</p>
-              <button class="btn btn-green px-4" onclick="bookEquipment(${eq.id})">
-                <i class="bi bi-calendar-check"></i> Book Now
-              </button>
+      container.innerHTML = data
+        .map(
+          eq => `
+          <div class="col-md-4">
+            <div class="card mb-4 shadow-sm border-0 rounded-4">
+              <div class="card-body text-center">
+                <h5 class="fw-bold text-success">${eq.name}</h5>
+                <p>${eq.description}</p>
+                <p><strong>₹${eq.rentalRate}</strong> / day</p>
+                <button class="btn btn-outline-success px-4" onclick="bookEquipment(${eq.id})">
+                  Book Now
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      `).join("");
+          </div>`
+        )
+        .join("");
     })
-    .catch(() => showMessage("Error fetching equipment list.", "danger"));
+    .catch(() => showMessage(" Error fetching equipment list.", "danger"));
 }
 
 /* === 📅 Book Equipment === */
 async function bookEquipment(id) {
   const user = JSON.parse(localStorage.getItem("user"));
   if (!user) {
-    showMessage("Please login to book.", "warning");
+    showMessage("Please login to book equipment.", "warning");
     return;
   }
 
@@ -148,8 +159,8 @@ async function bookEquipment(id) {
     body: JSON.stringify(booking)
   });
 
-  if (res.ok) showMessage("Booking successful!");
-  else showMessage("Booking failed!", "danger");
+  if (res.ok) showMessage(" Booking successful!", "success");
+  else showMessage(" Booking failed!", "danger");
 }
 
 /* === 💬 Feedback === */
@@ -168,7 +179,7 @@ if (document.getElementById("feedbackForm")) {
       body: JSON.stringify(feedback)
     });
 
-    if (res.ok) showMessage("Feedback submitted!");
-    else showMessage("Failed to send feedback!", "danger");
+    if (res.ok) showMessage("Feedback submitted!", "success");
+    else showMessage(" Failed to send feedback!", "danger");
   });
 }
