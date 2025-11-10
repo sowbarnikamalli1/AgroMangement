@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
 @RestController
 @RequestMapping("/api/feedbacks")
 @CrossOrigin(origins = "*")
@@ -29,7 +28,7 @@ public class FeedbackController {
         this.equipmentRepository = equipmentRepository;
     }
 
-
+    // ✅ Add Feedback (Farmer after booking)
     @PostMapping("/add/{bookingId}/{equipmentId}")
     public ResponseEntity<?> addFeedback(@PathVariable Long bookingId,
                                          @PathVariable Long equipmentId,
@@ -38,19 +37,35 @@ public class FeedbackController {
         Equipment equipment = equipmentRepository.findById(equipmentId).orElse(null);
 
         if (booking == null || equipment == null) {
-            return ResponseEntity.badRequest().body("❌ Booking or Equipment not found!");
+            return ResponseEntity.badRequest().body(" Booking or Equipment not found!");
         }
 
         feedback.setBooking(booking);
         feedback.setEquipment(equipment);
-        feedbackRepository.save(feedback);
 
-        return ResponseEntity.ok("✅ Feedback submitted successfully!");
+        Feedback savedFeedback = feedbackRepository.save(feedback);
+        return ResponseEntity.ok(savedFeedback);
     }
 
-
+    // ✅ Get all feedbacks
     @GetMapping
     public ResponseEntity<List<Feedback>> getAllFeedbacks() {
         return ResponseEntity.ok(feedbackRepository.findAll());
+    }
+
+    // ✅ Get feedback by equipment (for owners)
+    @GetMapping("/equipment/{equipmentId}")
+    public ResponseEntity<List<Feedback>> getFeedbackByEquipment(@PathVariable Long equipmentId) {
+        return ResponseEntity.ok(feedbackRepository.findByEquipmentId(equipmentId));
+    }
+
+    // ✅ Delete feedback (admin or owner)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteFeedback(@PathVariable Long id) {
+        if (!feedbackRepository.existsById(id)) {
+            return ResponseEntity.badRequest().body(" Feedback not found!");
+        }
+        feedbackRepository.deleteById(id);
+        return ResponseEntity.ok(" Feedback deleted successfully!");
     }
 }

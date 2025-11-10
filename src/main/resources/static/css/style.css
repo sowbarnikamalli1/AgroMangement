@@ -1,170 +1,234 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+/* ==============================
+   Agro Equipment Rental - style.css
+   Professional Responsive Theme
+================================= */
 
+/* Theme colors */
+:root {
+  --primary: #4caf50;
+  --accent: #ffeb3b;
+  --bg: #f9f9f9;
+  --text: #333;
+  --muted: #6c757d;
+  --card-bg: #ffffff;
+}
+
+/* Global reset */
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
 }
 
 body {
-  background-color: #f8f9fa;
-  color: #333;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height: 1.6;
+  scroll-behavior: smooth;
 }
 
-/* Navbar */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  color: #388e3c;
+}
+
+/* Header / Navbar */
 .navbar {
-  background-color: #2e7d32;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-.navbar a {
-  color: white !important;
-  margin-right: 1rem;
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary);
 }
-.navbar a:hover {
-  text-decoration: underline;
+.nav-link {
+  color: var(--text);
+  transition: color 0.3s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary) !important;
 }
 
-/* Hero */
-.hero {
-  background: linear-gradient(90deg, #43a047, #2e7d32);
-  color: white;
-  padding: 5rem 2rem;
+/* Hero section */
+.hero-section {
+  position: relative;
+  background: url("../images/background.jpg") center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
   text-align: center;
-  border-radius: 0 0 30px 30px;
 }
-.hero h1 {
-  font-size: 2.8rem;
-  margin-bottom: 1rem;
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
 }
-.hero p {
-  font-size: 1.2rem;
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+.hero-section p {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Buttons */
+.btn-success {
+  background: linear-gradient(180deg, var(--primary), #3e9a44);
+  border: none;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(76, 175, 80, 0.15);
+  transition: all 0.3s;
+}
+.btn-success:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+}
+.btn-outline-success {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  transition: all 0.3s;
+}
+.btn-outline-success:hover {
+  background: var(--primary);
+  color: #fff;
 }
 
 /* Cards */
 .card {
+  background: var(--card-bg);
+  border-radius: 14px;
   border: none;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s;
 }
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+.card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
 }
 
-/* Form Containers */
-.form-container {
-  max-width: 420px;
-  margin: 5rem auto;
-  padding: 2.5rem;
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-}
-.form-container h3 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #2e7d32;
-}
-.btn-green {
-  background-color: #2e7d32;
-  color: white;
-  border: none;
-}
-.btn-green:hover {
-  background-color: #43a047;
+/* Equipment Grid */
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-/* Feedback form */
-textarea {
-  resize: none;
-}
-
-/* Booking Table */
+/* Tables */
 .table {
-  background-color: white;
-  border-radius: 10px;
+  background: #fff;
+  border-radius: 12px;
   overflow: hidden;
 }
+.table thead {
+  background: rgba(76, 175, 80, 0.08);
+}
+.table td,
 .table th {
-  background-color: #2e7d32;
-  color: white;
+  vertical-align: middle;
+  text-align: center;
+  padding: 0.9rem;
+}
+
+/* Forms */
+input,
+select,
+textarea {
+  border-radius: 10px !important;
+  border: 1px solid #ddd;
+  padding: 0.6rem 0.75rem;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 4px rgba(76, 175, 80, 0.2);
+  outline: none;
 }
 
 /* Footer */
-footer {
-  background: #2e7d32;
-  color: white;
-  text-align: center;
-  padding: 1rem;
-  margin-top: 3rem;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+.footer {
+  background: #0b0b0b;
+  color: #e9e9e9;
+  padding: 2.5rem 0;
 }
-/* === AUTH PAGES (Login & Register) === */
-.auth-bg {
-  background: linear-gradient(135deg, #e9f9ef 0%, #c2e59c 100%);
-  height: 100vh;
+.footer a {
+  color: #e9e9e9;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer .social-icons a {
+  margin: 0 0.5rem;
+  font-size: 1.25rem;
+  color: #fff;
+  opacity: 0.85;
+}
+.footer .social-icons a:hover {
+  opacity: 1;
+}
+
+/* Dashboard */
+.dashboard-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+  transition: transform 0.3s;
+}
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+.dashboard-card .icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(76, 175, 80, 0.1);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  color: var(--primary);
 }
 
-.auth-container {
-  width: 100%;
-  padding: 1rem;
-}
-
-.auth-card {
-  background: #fff;
-  padding: 2.5rem;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 420px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
-}
-
-.auth-card:hover {
-  transform: translateY(-5px);
-}
-
-.auth-card h2 {
-  font-weight: 600;
-  color: #2e7d32;
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-/* Green Button Override */
-.btn-green {
-  background-color: #2e7d32;
-  color: #fff;
-  font-weight: 600;
-  border-radius: 10px;
-  transition: all 0.3s ease;
-}
-
-.btn-green:hover {
-  background-color: #43a047;
-  transform: scale(1.03);
-}
-
-/* Input Focus */
-.form-control:focus,
-.form-select:focus {
-  border-color: #43a047;
-  box-shadow: 0 0 6px rgba(67, 160, 71, 0.5);
-}
-
-label {
+/* Toast */
+.toast {
+  min-width: 250px;
+  border-radius: 8px;
   font-weight: 500;
-  color: #333;
 }
 
-a {
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 60vh;
+    padding: 2rem 1rem;
+  }
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .card .card-img-top {
+    height: 160px;
+  }
 }

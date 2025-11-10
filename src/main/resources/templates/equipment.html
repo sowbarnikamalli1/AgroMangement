@@ -1,28 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Available Equipment - AgroRent</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Available Equipment | Agro Equipment Rental</title>
+
+    <!-- 🌱 Meta & Favicon -->
+    <meta name="description" content="Browse and rent top-quality agricultural equipment including tractors, harvesters, ploughs, and more.">
+    <link rel="icon" href="/images/logo.png" type="image/png">
+
+    <!-- ✅ Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ✅ Custom CSS -->
     <link rel="stylesheet" href="/css/style.css">
-    <script src="/js/main.js" defer></script>
+
+    <!-- ⚠️ JS Disabled Warning -->
+    <noscript>
+        <style>body { text-align: center; padding: 2rem; }</style>
+        <p class="text-danger fw-bold">⚠️ Please enable JavaScript to view available equipment.</p>
+    </noscript>
 </head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-dark px-4">
-    <a class="navbar-brand" href="index.html"> AgroRent</a>
-    <div class="ms-auto">
-        <a href="/booking">My Bookings</a>
-        <a href="/feedback">Feedback</a>
+
+<body class="bg-light">
+<!-- 🌿 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="/index">
+            <img src="/images/logo.png" alt="AgroRent Logo" width="40" class="me-2 align-text-bottom">
+            Agro Equipment Rental
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a href="/index" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="/equipment" class="nav-link active text-success fw-semibold">Equipment</a></li>
+                <li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="/register" class="nav-link">Register</a></li>
+            </ul>
+        </div>
     </div>
 </nav>
 
-<div class="container mt-4">
-    <h2 class="mb-4 text-success">Available Equipment</h2>
-    <div id="equipmentList" class="row g-3"></div>
+<!-- 🚜 Equipment Section -->
+<main class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">Available Equipment</h2>
+        <p class="text-muted">Find and rent agricultural machinery easily</p>
+    </div>
+
+    <!-- 🔍 Search and Filter -->
+    <div class="row mb-4 g-2">
+        <div class="col-md-8">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by name, type, or location...">
+        </div>
+        <div class="col-md-4">
+            <select id="categoryFilter" class="form-select" aria-label="Filter equipment by category">
+                <option value="">All Categories</option>
+                <option value="Tractor">Tractor</option>
+                <option value="Harvester">Harvester</option>
+                <option value="Sprayer">Sprayer</option>
+                <option value="Plough">Plough</option>
+                <option value="Seeder">Seeder</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 🧩 Equipment Grid -->
+    <div class="row" id="equipmentList" aria-live="polite">
+
+        <!-- 🚜 Tractor -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/tractor.jpg" class="card-img-top" alt="Tractor">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">Mahindra 475 DI Tractor</h5>
+                    <p class="card-text text-muted">Powerful 42 HP tractor ideal for ploughing and haulage.</p>
+                    <p><span class="fw-semibold text-dark">₹1200/day</span> • Coimbatore</p>
+                    <a href="/booking?id=1" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🌾 Harvester -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/harvester.jpg" class="card-img-top" alt="Harvester">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">John Deere Harvester 9500</h5>
+                    <p class="card-text text-muted">Efficient grain harvester with advanced cutting technology.</p>
+                    <p><span class="fw-semibold text-dark">₹2500/day</span> • Erode</p>
+                    <a href="/booking?id=2" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🌱 Plough -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/plough.jpg" class="card-img-top" alt="Plough">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">Disc Plough - 3 Disc</h5>
+                    <p class="card-text text-muted">Ideal for deep tillage and soil preparation before sowing.</p>
+                    <p><span class="fw-semibold text-dark">₹700/day</span> • Salem</p>
+                    <a href="/booking?id=3" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 💧 Sprayer -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/sprayer.jpg" class="card-img-top" alt="Sprayer">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">AgroJet Boom Sprayer</h5>
+                    <p class="card-text text-muted">Used for pesticide and fertilizer spraying over wide areas.</p>
+                    <p><span class="fw-semibold text-dark">₹500/day</span> • Madurai</p>
+                    <a href="/booking?id=4" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🌾 Seeder -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/seeder.jpg" class="card-img-top" alt="Seeder">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">Automatic Seed Drill Seeder</h5>
+                    <p class="card-text text-muted">Ensures even seed distribution and efficient sowing.</p>
+                    <p><span class="fw-semibold text-dark">₹800/day</span> • Tiruppur</p>
+                    <a href="/booking?id=5" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🚜 Mini Tractor -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="/images/mini-tractor.jpg" class="card-img-top" alt="Mini Tractor">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">Kubota B2420 Mini Tractor</h5>
+                    <p class="card-text text-muted">Compact and efficient for small farm operations.</p>
+                    <p><span class="fw-semibold text-dark">₹1000/day</span> • Namakkal</p>
+                    <a href="/booking?id=6" class="btn btn-success w-100">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- ✅ Toast Message -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+    <div id="toastMsg" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastText">Message</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
 </div>
 
-<footer>
-    <p>© 2025 AgroRent | Smart Farming Simplified </p>
+<!-- 🌾 Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">© 2025 Agro Equipment Rental | Empowering Farmers 🌾</p>
 </footer>
+
+<!-- ✅ JS Files (Defer for performance) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+
 </body>
 </html>

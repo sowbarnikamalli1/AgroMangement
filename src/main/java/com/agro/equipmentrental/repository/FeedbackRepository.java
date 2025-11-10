@@ -1,4 +1,3 @@
-
 package com.agro.equipmentrental.repository;
 
 import com.agro.equipmentrental.entity.Feedback;
@@ -7,9 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-
 @Repository
 public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
-
-
+    List<Feedback> findByEquipmentId(Long equipmentId);
 }

@@ -1,63 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Farmer Dashboard - AgroRent</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Dashboard | Agro Equipment Rental</title>
+
+    <!-- ✅ Bootstrap + External Files -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/main.js" defer></script>
 </head>
-<body>
+<body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark px-4">
-    <a class="navbar-brand" href="#">🌾 AgroRent - Farmer</a>
-    <div class="ms-auto">
-        <a href="equipment.html">Browse Equipment</a>
-        <a href="booking.html">My Bookings</a>
-        <a href="feedback.html">Feedback</a>
-        <a href="#" onclick="logout()" class="text-warning fw-bold">Logout</a>
+<!-- 🌾 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+            <img src="assets/logo.png" alt="Logo" width="40" class="me-2 rounded-circle">
+            Agro Equipment Rental
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="dashboard-owner.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="equipment.html">My Equipment</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html">My Bookings</a></li>
+                <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="login.html">Logout</a></li>
+            </ul>
+        </div>
     </div>
 </nav>
 
-<section class="container mt-5">
-    <h2 class="text-success mb-4">Welcome, Farmer!</h2>
+<!-- 🧑‍🌾 Owner Dashboard -->
+<section class="container my-5">
+    <h2 class="mb-4 text-success text-center">
+        Welcome, <span id="ownerName">Owner Name</span> 👋
+    </h2>
 
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="card text-center p-3">
-                <h4 class="text-success">Available Equipment</h4>
-                <p>Explore the list of available equipment from different owners.</p>
-                <a href="equipment.html" class="btn btn-green">View Equipment</a>
+    <!-- Dashboard Cards -->
+    <div class="row text-center mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-3 bg-white">
+                <h6>Total Equipment</h6>
+                <h2 id="totalEquipment" class="text-success fw-bold">0</h2>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="card text-center p-3">
-                <h4 class="text-success">My Bookings</h4>
-                <p>View and manage your equipment bookings.</p>
-                <a href="booking.html" class="btn btn-green">View Bookings</a>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-3 bg-white">
+                <h6>Active Rentals</h6>
+                <h2 id="activeRentals" class="text-success fw-bold">0</h2>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="card text-center p-3">
-                <h4 class="text-success">Send Feedback</h4>
-                <p>Help improve our system by sharing your thoughts.</p>
-                <a href="feedback.html" class="btn btn-green">Send Feedback</a>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-3 bg-white">
+                <h6>Pending Bookings</h6>
+                <h2 id="pendingBookings" class="text-success fw-bold">0</h2>
             </div>
         </div>
     </div>
+
+    <!-- Equipment Table -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-success fw-bold">My Equipment</h4>
+        <button class="btn btn-success shadow-sm" data-bs-toggle="modal" data-bs-target="#addEquipmentModal">
+            + Add New Equipment
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-center border">
+            <thead class="table-success">
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Price/Day</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="equipmentTableBody">
+            <!-- JS dynamically loads rows here -->
+            </tbody>
+        </table>
+    </div>
 </section>
 
-<footer>
-    <p>© 2025 AgroRent | Farmer Dashboard </p>
+<!-- 🆕 Add Equipment Modal -->
+<div class="modal fade" id="addEquipmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title fw-semibold">Add New Equipment</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addEquipmentForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Equipment Name</label>
+                        <input type="text" class="form-control" id="equipmentName" placeholder="e.g., Tractor" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Type</label>
+                        <input type="text" class="form-control" id="equipmentType" placeholder="e.g., Harvester" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Price per Day (₹)</label>
+                        <input type="number" class="form-control" id="equipmentPrice" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload Image</label>
+                        <input type="file" class="form-control" id="equipmentImage" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold">Add Equipment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Toast (Success Message) -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+    <div id="toastMsg" class="toast align-items-center text-bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastText">Equipment added successfully!</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0 small">© 2025 Agro Equipment Rental | Empowering Farmers 🌾</p>
 </footer>
 
+<!-- ✅ Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ Optional JS (Dynamic Content) -->
 <script>
-    function logout() {
-      localStorage.removeItem("user");
-      window.location.href = "login.html";
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+        // Example dynamic data fetch (replace with your Spring Boot REST API)
+        fetch('/api/owner/dashboard')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('ownerName').textContent = data.ownerName;
+                document.getElementById('totalEquipment').textContent = data.totalEquipment;
+                document.getElementById('activeRentals').textContent = data.activeRentals;
+                document.getElementById('pendingBookings').textContent = data.pendingBookings;
+            })
+            .catch(() => console.log('Failed to load dashboard data'));
+
+        // Handle Add Equipment
+        document.getElementById('addEquipmentForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const toast = new bootstrap.Toast(document.getElementById('toastMsg'));
+            toast.show();
+        });
+    });
 </script>
 
 </body>

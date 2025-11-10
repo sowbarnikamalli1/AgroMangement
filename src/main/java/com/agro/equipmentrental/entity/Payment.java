@@ -3,9 +3,7 @@ package com.agro.equipmentrental.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
-
 
 @Getter
 @Setter
@@ -17,19 +15,19 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
+    private Double amount;
 
-    @Column(precision = 10, scale = 2, nullable = false)
-    private BigDecimal amount;
-
-
-    private LocalDateTime paymentDate;
-
+    @Column(nullable = false)
+    private String paymentMethod;
 
     @Column(nullable = false)
     private String status;
 
+    @Column(nullable = false)
+    private LocalDateTime paymentDate;
 
     @OneToOne
-    @JoinColumn(name = "booking_id", nullable = false)
+    @JoinColumn(name = "booking_id", nullable = false, foreignKey = @ForeignKey(name = "FK_payments_booking"))
     private Booking booking;
 }
